@@ -1,0 +1,21 @@
+stages:
+  - test
+
+variables:
+  PYTHON_PATH: "C:\\Users\\AhmedMazhar\\AppData\\Local\\Programs\\Python\\Python313"
+
+test:
+  stage: test
+  tags:
+    - local
+  script:
+    - $env:Path = "${env:PYTHON_PATH};${env:PYTHON_PATH}\Scripts;" + $env:Path
+    - python --version
+    - python -m pip --version
+    - Get-ChildItem tests/SF_US*.robot | Sort-Object Name | ForEach-Object { python -m robot --variable BROWSER:headlesschrome --variable HEADLESS:True --outputdir ./results $_.FullName }
+  artifacts:
+    paths:
+      - results/
+    reports:
+      junit: results/output.xml
+    expire_in: 1 week

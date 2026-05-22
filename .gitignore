@@ -1,0 +1,10 @@
+# Robot Framework generated output
+results/
+testsDatabase/results/
+interactive_console_output.xml
+
+# Python
+__pycache__/
+*.py[cod]
+.env
+.env.*
